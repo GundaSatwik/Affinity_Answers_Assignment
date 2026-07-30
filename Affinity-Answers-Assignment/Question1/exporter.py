@@ -1,11 +1,46 @@
+import csv
 import json
+from dataclasses import asdict
 from pathlib import Path
 
-def save_json(data, out_path):
-    out = Path(out_path)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open('w', encoding='utf8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+from models import Product
 
-if __name__ == "__main__":
-    print('Exporter stub — use `save_json(data, out_path)` to write results.')
+
+OUTPUT = Path("output")
+
+OUTPUT.mkdir(exist_ok=True)
+
+
+def export_json(products: list[Product]) -> None:
+
+    file = OUTPUT / "products.json"
+
+    with open(file, "w", encoding="utf-8") as f:
+        json.dump(
+            [asdict(p) for p in products],
+            f,
+            indent=4,
+        )
+
+
+def export_csv(products: list[Product]) -> None:
+
+    file = OUTPUT / "products.csv"
+
+    with open(file, "w", newline="", encoding="utf-8") as f:
+
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "name",
+                "price",
+                "availability",
+                "brand",
+                "product_url",
+            ],
+        )
+
+        writer.writeheader()
+
+        for product in products:
+            writer.writerow(asdict(product))

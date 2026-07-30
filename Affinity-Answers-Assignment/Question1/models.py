@@ -1,7 +1,13 @@
 from dataclasses import dataclass
+from typing import Optional
+
 
 @dataclass
-class Item:
-    title: str
-    link: str | None = None
-    extra: dict | None = None
+class Product:
+    """Represents a product extracted from the search results."""
+
+    name: str
+    price: Optional[str]
+    availability: Optional[str]
+    brand: Optional[str]
+    product_url: str

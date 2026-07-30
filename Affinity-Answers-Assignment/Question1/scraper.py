@@ -1,10 +1,47 @@
-import requests
+import argparse
+import logging
 
-def fetch(url, headers=None, timeout=10):
-    """Fetch page content and return text. Raises on non-200 status."""
-    resp = requests.get(url, headers=headers, timeout=timeout)
-    resp.raise_for_status()
-    return resp.text
+from exporter import export_csv, export_json
+from parser import parse_products
+from utils import fetch_page
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s: %(message)s",
+)
+
+
+def main() -> None:
+
+    parser = argparse.ArgumentParser(
+        description="MDComputers Product Scraper"
+    )
+
+    parser.add_argument(
+        "search",
+        help="Search term",
+    )
+
+    parser.add_argument(
+        "--csv",
+        action="store_true",
+        help="Export CSV",
+    )
+
+    args = parser.parse_args()
+
+    html = fetch_page(args.search)
+
+    products = parse_products(html)
+
+    export_json(products)
+
+    if args.csv:
+        export_csv(products)
+
+    print(f"{len(products)} products exported.")
+
 
 if __name__ == "__main__":
-    print('This is a scraper stub. Import and use `fetch(url)` from other modules.')
+    main()
