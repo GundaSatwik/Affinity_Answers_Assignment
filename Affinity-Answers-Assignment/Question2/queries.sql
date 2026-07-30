@@ -34,27 +34,28 @@ LIMIT 1;
 
 
 
-/*
-======================================================
-Question 2(c)
-
-Return page 9 (15 rows/page)
-
-Only include families with DNA sequence length
-greater than 1,000,000
-======================================================
-*/
-
 SELECT
     f.rfam_acc,
     f.rfam_id,
-    MAX(r.length) AS max_sequence_length
+    MAX(
+        ABS(
+            CAST(fr.seq_end AS SIGNED) -
+            CAST(fr.seq_start AS SIGNED)
+        ) + 1
+    ) AS max_sequence_length
 FROM family f
-JOIN rfamseq r
-    ON f.rfam_acc = r.rfam_acc
+JOIN full_region fr
+    ON f.rfam_acc = fr.rfam_acc
 GROUP BY
     f.rfam_acc,
     f.rfam_id
-HAVING MAX(r.length) > 1000000
-ORDER BY max_sequence_length DESC
+HAVING
+    MAX(
+        ABS(
+            CAST(fr.seq_end AS SIGNED) -
+            CAST(fr.seq_start AS SIGNED)
+        ) + 1
+    ) > 1000000
+ORDER BY
+    max_sequence_length DESC
 LIMIT 15 OFFSET 120;

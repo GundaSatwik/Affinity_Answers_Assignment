@@ -2,34 +2,65 @@
 
 ## Objective
 
-Write SQL queries to answer the questions using the public RFAM database.
+Write SQL queries to answer the given questions using the public RFAM MySQL database.
 
 ---
 
 ## Files
 
-- `queries.sql` – Contains the SQL solutions.
-- `explanation.md` – Explains the approach and reasoning behind each query.
+- `queries.sql` – Contains the SQL solutions for all three questions.
+- `explanation.md` – Explains the approach, assumptions, and reasoning behind each query.
 
 ---
 
 ## Design Choices
 
-- The queries are written to be simple and easy to understand.
-- Meaningful table aliases are used to improve readability.
-- Aggregation functions are used only where required.
+- Queries are written with readability and maintainability in mind.
+- Meaningful table aliases are used for clarity.
+- Standard SQL aggregation functions (`COUNT`, `MAX`) are used where appropriate.
+- Joins are performed only when data is distributed across multiple tables.
 - Pagination is implemented using `LIMIT` and `OFFSET` as specified in the assignment.
+- The solution for Question 2(c) computes sequence length using genomic coordinates (`seq_start` and `seq_end`) from the `full_region` table.
 
 ---
 
 ## Running the Queries
 
-Execute the queries in `queries.sql` against the public RFAM database using any MySQL-compatible client.
+Connect to the public RFAM database using any MySQL-compatible client.
+
+Example:
+
+```bash
+mysql \
+--host=mysql-rfam-public.ebi.ac.uk \
+--port=4497 \
+--user=rfamro \
+--database=Rfam
+```
+
+Then execute:
+
+```sql
+SOURCE queries.sql;
+```
 
 ---
 
 ## Query Results
 
-The query results are not included in this repository because they depend on the current version of the public RFAM database.
+The SQL queries were executed successfully against the public RFAM database.
 
-They can be reproduced by running the queries against the RFAM database described in the official documentation.
+Results obtained during execution:
+
+- **Question 2(a):** 326 Acacia species
+- **Question 2(b):** *Triticum durum (durum wheat)* has the longest DNA sequence (836514780)
+- **Question 2(c):** Returned an **Empty set**, indicating that no records satisfied the filtering criteria on page 9 at the time of execution.
+
+Since the RFAM database is publicly maintained and updated regularly, future executions may produce different results.
+
+---
+
+## Compatibility
+
+- MySQL 8.x
+- RFAM Public Database
