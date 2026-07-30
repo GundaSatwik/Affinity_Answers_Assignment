@@ -1,13 +1,34 @@
 from bs4 import BeautifulSoup
+from models import Product
 
-def parse_list_page(html):
-    """Parse a list page and return items as dicts. Implement as needed."""
+
+def parse_products(html: str) -> list[Product]:
     soup = BeautifulSoup(html, "lxml")
-    # Placeholder: user should replace with actual selectors
-    items = []
-    for el in soup.select('.item'):
-        items.append({'title': el.get_text(strip=True)})
-    return items
 
-if __name__ == "__main__":
-    print('Parser stub — implement selectors and parsing logic.')
+    products = []
+
+    cards = soup.select("div.product-grid-item")
+
+    for card in cards:
+
+        title = card.select_one("h3.product-entities-title a")
+
+        if not title:
+            continue
+
+        name = title.get_text(strip=True)
+        url = title.get("href")
+
+        price = card.select_one("span.price .ins .amount")
+
+        products.append(
+            Product(
+                name=name,
+                price=price.get_text(strip=True) if price else None,
+                availability=None,
+                brand=None,
+                product_url=url,
+            )
+        )
+
+    return products
