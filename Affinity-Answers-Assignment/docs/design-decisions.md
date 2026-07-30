@@ -1,84 +1,102 @@
 
 ---
 
-## Engineering Decisions
+# Design Decisions
 
-### Modular Architecture
-
-Each component has a single responsibility:
-
-- `utils.py` handles HTTP communication.
-- `parser.py` extracts structured product data.
-- `exporter.py` manages output generation.
-- `models.py` defines the data model.
-- `scraper.py` acts as the application's entry point.
-
-This separation makes the code easier to test, debug, and maintain.
+This document explains the main design choices made while implementing the assignment.
 
 ---
 
-### Error Handling
+## Modular Design
 
-The application validates user input before making network requests and handles common runtime failures such as:
+For Question 1, the code is divided into separate modules, each with a specific responsibility:
 
-- Empty search terms
-- Network connectivity issues
-- HTTP errors
-- Unexpected HTML structure
-- Missing product fields
+- `scraper.py` – Main program and entry point.
+- `utils.py` – Handles HTTP requests.
+- `parser.py` – Extracts product information from HTML.
+- `models.py` – Defines the product data model.
+- `exporter.py` – Saves the extracted data as JSON or CSV.
 
-Handling these cases gracefully improves reliability and provides meaningful feedback to the user.
-
----
-
-### Performance Considerations
-
-- `requests.Session()` is used to reuse HTTP connections, reducing connection overhead.
-- BeautifulSoup with the `lxml` parser provides efficient HTML parsing.
-- Data is parsed in a single pass through the product list.
-- Exporting is performed only after all products have been collected, minimizing file I/O operations.
+This structure keeps the code organized and makes it easier to understand, maintain, and extend.
 
 ---
 
-### Maintainability
+## Error Handling
 
-The project is designed to be easily extensible. For example:
+The solutions handle common errors to improve reliability, such as:
 
-- Adding XML or Excel export would only require changes to `exporter.py`.
-- Supporting another e-commerce website would primarily involve implementing a new parser while keeping the rest of the architecture unchanged.
-- The `Product` data model provides a consistent interface across all modules.
+- Invalid or empty user input
+- Network connection failures
+- HTTP request errors
+- Missing product information
+- Unexpected input formats
 
----
-
-### Assumptions
-
-The implementation makes the following assumptions:
-
-- The MDComputers website allows public access to search result pages.
-- Product information is available in the server-rendered HTML.
-- The RFAM database schema matches the official documentation.
-- The CSV provided in Question 3 follows the expected column structure.
+Meaningful error messages are provided whenever possible.
 
 ---
 
-### Trade-offs
+## Output Format
 
-Some design decisions intentionally favor simplicity over additional complexity:
+JSON is used as the default output format because it is easy to read and widely supported.
 
-- BeautifulSoup is used instead of Selenium because JavaScript rendering is not required.
-- JSON is selected as the primary output format due to its readability and interoperability.
-- A simple command-line interface is preferred over a graphical interface to keep the solution focused on the assignment requirements.
+CSV export is also available as an optional output for users who want to view the data in spreadsheet applications.
 
 ---
 
-### Future Improvements
+## SQL Design
 
-Given more time, the following enhancements could be considered:
+The SQL queries are written with readability in mind by using proper formatting and meaningful aliases.
+
+Each query is kept simple and focuses on solving the required problem clearly.
+
+---
+
+## Shell Script Design
+
+The shell script uses only standard POSIX utilities such as `curl`, `awk`, and `sort` to ensure it can run on most Unix-like systems without additional dependencies.
+
+Temporary files are cleaned up automatically after execution.
+
+---
+
+## Performance
+
+Some simple optimizations are included:
+
+- `requests.Session()` is used to reuse HTTP connections.
+- BeautifulSoup with the `lxml` parser is used for faster HTML parsing.
+- Data is processed before being written to output files to reduce unnecessary file operations.
+
+---
+
+## Maintainability
+
+The project is designed so that new features can be added easily.
+
+For example:
+
+- New output formats can be added by updating `exporter.py`.
+- Support for another website can be added by creating a new parser while reusing the existing project structure.
+
+---
+
+## Trade-offs
+
+Some implementation choices were made to keep the solution simple:
+
+- BeautifulSoup was chosen instead of Selenium because the required data is available in the HTML and JavaScript rendering is not needed.
+- A command-line interface is used instead of a graphical interface since it is sufficient for the assignment.
+- External dependencies are kept to a minimum.
+
+---
+
+## Future Improvements
+
+With more time, the project could be improved by adding:
 
 - Unit tests using `pytest`
-- Retry mechanism with exponential backoff for transient network failures
-- Configurable logging levels
-- Asynchronous scraping for improved performance
-- Docker support for reproducible execution
-- GitHub Actions for automated testing and linting
-- Support for additional output formats such as Excel or XML
+- Retry logic for temporary network failures
+- Logging support
+- Docker support
+- GitHub Actions for automated testing
+- Additional export formats such as Excel or XML

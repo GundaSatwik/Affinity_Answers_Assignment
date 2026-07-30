@@ -1,20 +1,36 @@
 
 # Assumptions
 
-## Question 1
+This document lists the assumptions made while implementing the assignment.
 
-- The website allows public access to search pages.
-- Product listings are available in the HTML response.
-- Product images are intentionally ignored as per the assignment.
-- Missing fields (such as brand or availability) are handled gracefully.
+## Question 1 – Python Web Scraper
 
-## Question 2
+- The MDComputers website allows public access to its search pages.
+- Product information is available in the HTML response.
+- Product images are intentionally ignored as specified in the assignment.
+- Some products may not have all fields (such as brand or availability), and such cases are handled gracefully.
+- The website structure remains consistent during execution.
+
+---
+
+## Question 2 – SQL
 
 - The RFAM database schema matches the official documentation.
-- Required tables are populated.
+- The required tables and data are available in the public database.
+- The queries are executed against the latest available version of the RFAM database.
 
-## Question 3
+---
+
+## Question 3 – Shell Script
 
 - The input URL points to a valid CSV file.
-- Standard POSIX utilities (`curl`, `awk`, `sort`) are available.
+- The CSV contains the required columns for processing.
+- Standard POSIX utilities (`curl`, `awk`, and `sort`) are available on the system.
+
+---
+
+## General
+
+- Python 3 and the required dependencies are installed before running the solutions.
+- An internet connection is available for tasks that require access to external resources.
 
